@@ -1,0 +1,2254 @@
+[
+  {
+    "id": "sakila.actor",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "actor",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "actor_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "first_name",
+        "data_type": "VARCHAR(45)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_name",
+        "data_type": "VARCHAR(45)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "actor_id"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [
+      "film_actor (via actor_id)"
+    ],
+    "indexes": [
+      {
+        "name": "idx_actor_last_name",
+        "columns": "last_name"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: actor\n[TIPO]: BASE TABLE\n\n## Colunas\n- actor_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- first_name (VARCHAR(45)) [NOT NULL]\n- last_name (VARCHAR(45)) [NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: film_actor (via actor_id)\n\n## Índices\n- idx_actor_last_name (last_name)"
+  },
+  {
+    "id": "sakila.address",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "address",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "address_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "address",
+        "data_type": "VARCHAR(50)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "address2",
+        "data_type": "VARCHAR(50)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "district",
+        "data_type": "VARCHAR(20)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "city_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "postal_code",
+        "data_type": "VARCHAR(10)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "phone",
+        "data_type": "VARCHAR(20)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "address_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "city_id",
+        "ref_table": "city",
+        "ref_column": "city_id"
+      }
+    ],
+    "referenced_by": [
+      "customer (via address_id)",
+      "staff (via address_id)",
+      "store (via address_id)"
+    ],
+    "indexes": [
+      {
+        "name": "idx_fk_city_id",
+        "columns": "city_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: address\n[TIPO]: BASE TABLE\n\n## Colunas\n- address_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- address (VARCHAR(50)) [NOT NULL]\n- address2 (VARCHAR(50)) [NULL, DEFAULT NULL]\n- district (VARCHAR(20)) [NOT NULL]\n- city_id (INT UNSIGNED) [FK -> city.city_id, NOT NULL]\n- postal_code (VARCHAR(10)) [NULL, DEFAULT NULL]\n- phone (VARCHAR(20)) [NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: city (via city_id)\n- Referenciada por: customer (via address_id), staff (via address_id), store (via address_id)\n\n## Índices\n- idx_fk_city_id (city_id)"
+  },
+  {
+    "id": "sakila.category",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "category",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "category_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "name",
+        "data_type": "VARCHAR(25)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "category_id"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [
+      "film_category (via category_id)"
+    ],
+    "indexes": [],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: category\n[TIPO]: BASE TABLE\n\n## Colunas\n- category_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- name (VARCHAR(25)) [NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: film_category (via category_id)\n\n## Índices\n- Apenas índice de chave primária"
+  },
+  {
+    "id": "sakila.city",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "city",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "city_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "city",
+        "data_type": "VARCHAR(50)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "country_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "city_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "country_id",
+        "ref_table": "country",
+        "ref_column": "country_id"
+      }
+    ],
+    "referenced_by": [
+      "address (via city_id)"
+    ],
+    "indexes": [
+      {
+        "name": "idx_fk_country_id",
+        "columns": "country_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: city\n[TIPO]: BASE TABLE\n\n## Colunas\n- city_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- city (VARCHAR(50)) [NOT NULL]\n- country_id (INT UNSIGNED) [FK -> country.country_id, NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: country (via country_id)\n- Referenciada por: address (via city_id)\n\n## Índices\n- idx_fk_country_id (country_id)"
+  },
+  {
+    "id": "sakila.country",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "country",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "country_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "country",
+        "data_type": "VARCHAR(50)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "country_id"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [
+      "city (via country_id)"
+    ],
+    "indexes": [],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: country\n[TIPO]: BASE TABLE\n\n## Colunas\n- country_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- country (VARCHAR(50)) [NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: city (via country_id)\n\n## Índices\n- Apenas índice de chave primária"
+  },
+  {
+    "id": "sakila.customer",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "customer",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "customer_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "store_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "first_name",
+        "data_type": "VARCHAR(45)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_name",
+        "data_type": "VARCHAR(45)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "email",
+        "data_type": "VARCHAR(50)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "address_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "active",
+        "data_type": "BOOLEAN",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "TRUE",
+        "is_pk": false
+      },
+      {
+        "name": "create_date",
+        "data_type": "DATETIME",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "customer_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "address_id",
+        "ref_table": "address",
+        "ref_column": "address_id"
+      },
+      {
+        "column": "store_id",
+        "ref_table": "store",
+        "ref_column": "store_id"
+      }
+    ],
+    "referenced_by": [
+      "payment (via customer_id)",
+      "rental (via customer_id)"
+    ],
+    "indexes": [
+      {
+        "name": "idx_fk_store_id",
+        "columns": "store_id"
+      },
+      {
+        "name": "idx_fk_address_id",
+        "columns": "address_id"
+      },
+      {
+        "name": "idx_last_name",
+        "columns": "last_name"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: customer\n[TIPO]: BASE TABLE\n\n## Colunas\n- customer_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- store_id (INT UNSIGNED) [FK -> store.store_id, NOT NULL]\n- first_name (VARCHAR(45)) [NOT NULL]\n- last_name (VARCHAR(45)) [NOT NULL]\n- email (VARCHAR(50)) [NULL, DEFAULT NULL]\n- address_id (INT UNSIGNED) [FK -> address.address_id, NOT NULL]\n- active (BOOLEAN) [NOT NULL, DEFAULT TRUE]\n- create_date (DATETIME) [NOT NULL]\n- last_update (TIMESTAMP) [NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: address (via address_id), store (via store_id)\n- Referenciada por: payment (via customer_id), rental (via customer_id)\n\n## Índices\n- idx_fk_store_id (store_id)\n- idx_fk_address_id (address_id)\n- idx_last_name (last_name)"
+  },
+  {
+    "id": "sakila.film",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "film",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "film_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "title",
+        "data_type": "VARCHAR(255)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "description",
+        "data_type": "TEXT",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "release_year",
+        "data_type": "YEAR",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "language_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "original_language_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "rental_duration",
+        "data_type": "TINYINT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "3",
+        "is_pk": false
+      },
+      {
+        "name": "rental_rate",
+        "data_type": "DECIMAL(4,2)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "4.99",
+        "is_pk": false
+      },
+      {
+        "name": "length",
+        "data_type": "SMALLINT UNSIGNED",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "replacement_cost",
+        "data_type": "DECIMAL(5,2)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "19.99",
+        "is_pk": false
+      },
+      {
+        "name": "rating",
+        "data_type": "ENUM('G','PG','PG-13','R','NC-17')",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "'G'",
+        "is_pk": false
+      },
+      {
+        "name": "special_features",
+        "data_type": "SET('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "film_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "language_id",
+        "ref_table": "language",
+        "ref_column": "language_id"
+      },
+      {
+        "column": "original_language_id",
+        "ref_table": "language",
+        "ref_column": "language_id"
+      }
+    ],
+    "referenced_by": [
+      "film_actor (via film_id)",
+      "film_category (via film_id)",
+      "inventory (via film_id)"
+    ],
+    "indexes": [
+      {
+        "name": "idx_title",
+        "columns": "title"
+      },
+      {
+        "name": "idx_fk_language_id",
+        "columns": "language_id"
+      },
+      {
+        "name": "idx_fk_original_language_id",
+        "columns": "original_language_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: film\n[TIPO]: BASE TABLE\n\n## Colunas\n- film_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- title (VARCHAR(255)) [NOT NULL]\n- description (TEXT) [NULL, DEFAULT NULL]\n- release_year (YEAR) [NULL, DEFAULT NULL]\n- language_id (INT UNSIGNED) [FK -> language.language_id, NOT NULL]\n- original_language_id (INT UNSIGNED) [FK -> language.language_id, NULL, DEFAULT NULL]\n- rental_duration (TINYINT UNSIGNED) [NOT NULL, DEFAULT 3]\n- rental_rate (DECIMAL(4,2)) [NOT NULL, DEFAULT 4.99]\n- length (SMALLINT UNSIGNED) [NULL, DEFAULT NULL]\n- replacement_cost (DECIMAL(5,2)) [NOT NULL, DEFAULT 19.99]\n- rating (ENUM('G','PG','PG-13','R','NC-17')) [NULL, DEFAULT 'G']\n- special_features (SET('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')) [NULL, DEFAULT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: language (via language_id), language (via original_language_id)\n- Referenciada por: film_actor (via film_id), film_category (via film_id), inventory (via film_id)\n\n## Índices\n- idx_title (title)\n- idx_fk_language_id (language_id)\n- idx_fk_original_language_id (original_language_id)"
+  },
+  {
+    "id": "sakila.film_actor",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "film_actor",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "actor_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "film_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "actor_id",
+      "film_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "actor_id",
+        "ref_table": "actor",
+        "ref_column": "actor_id"
+      },
+      {
+        "column": "film_id",
+        "ref_table": "film",
+        "ref_column": "film_id"
+      }
+    ],
+    "referenced_by": [],
+    "indexes": [
+      {
+        "name": "idx_fk_film_id",
+        "columns": "film_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: film_actor\n[TIPO]: BASE TABLE\n\n## Colunas\n- actor_id (INT UNSIGNED) [PK, FK -> actor.actor_id, NOT NULL]\n- film_id (INT UNSIGNED) [PK, FK -> film.film_id, NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: actor (via actor_id), film (via film_id)\n- Referenciada por: nenhuma tabela\n\n## Índices\n- idx_fk_film_id (film_id)"
+  },
+  {
+    "id": "sakila.film_category",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "film_category",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "film_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "category_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "film_id",
+      "category_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "film_id",
+        "ref_table": "film",
+        "ref_column": "film_id"
+      },
+      {
+        "column": "category_id",
+        "ref_table": "category",
+        "ref_column": "category_id"
+      }
+    ],
+    "referenced_by": [],
+    "indexes": [],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: film_category\n[TIPO]: BASE TABLE\n\n## Colunas\n- film_id (INT UNSIGNED) [PK, FK -> film.film_id, NOT NULL]\n- category_id (INT UNSIGNED) [PK, FK -> category.category_id, NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: film (via film_id), category (via category_id)\n- Referenciada por: nenhuma tabela\n\n## Índices\n- Apenas índice de chave primária"
+  },
+  {
+    "id": "sakila.film_text",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "film_text",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "film_id",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "title",
+        "data_type": "VARCHAR(255)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "description",
+        "data_type": "TEXT",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "film_id"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [],
+    "indexes": [
+      {
+        "name": "idx_title_description",
+        "columns": "title, description"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: film_text\n[TIPO]: BASE TABLE\n\n## Colunas\n- film_id (INT) [PK, NOT NULL]\n- title (VARCHAR(255)) [NOT NULL]\n- description (TEXT) [NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: nenhuma tabela\n\n## Índices\n- idx_title_description (title, description)"
+  },
+  {
+    "id": "sakila.inventory",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "inventory",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "inventory_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "film_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "store_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "inventory_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "store_id",
+        "ref_table": "store",
+        "ref_column": "store_id"
+      },
+      {
+        "column": "film_id",
+        "ref_table": "film",
+        "ref_column": "film_id"
+      }
+    ],
+    "referenced_by": [
+      "rental (via inventory_id)"
+    ],
+    "indexes": [
+      {
+        "name": "idx_fk_film_id",
+        "columns": "film_id"
+      },
+      {
+        "name": "idx_store_id_film_id",
+        "columns": "store_id, film_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: inventory\n[TIPO]: BASE TABLE\n\n## Colunas\n- inventory_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- film_id (INT UNSIGNED) [FK -> film.film_id, NOT NULL]\n- store_id (INT UNSIGNED) [FK -> store.store_id, NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: store (via store_id), film (via film_id)\n- Referenciada por: rental (via inventory_id)\n\n## Índices\n- idx_fk_film_id (film_id)\n- idx_store_id_film_id (store_id, film_id)"
+  },
+  {
+    "id": "sakila.language",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "language",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "language_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "name",
+        "data_type": "CHAR(20)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "language_id"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [
+      "film (via language_id)",
+      "film (via original_language_id)"
+    ],
+    "indexes": [],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: language\n[TIPO]: BASE TABLE\n\n## Colunas\n- language_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- name (CHAR(20)) [NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: film (via language_id), film (via original_language_id)\n\n## Índices\n- Apenas índice de chave primária"
+  },
+  {
+    "id": "sakila.payment",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "payment",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "payment_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "customer_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "staff_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "rental_id",
+        "data_type": "INT",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "amount",
+        "data_type": "DECIMAL(5,2)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "payment_date",
+        "data_type": "DATETIME",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "payment_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "rental_id",
+        "ref_table": "rental",
+        "ref_column": "rental_id"
+      },
+      {
+        "column": "customer_id",
+        "ref_table": "customer",
+        "ref_column": "customer_id"
+      },
+      {
+        "column": "staff_id",
+        "ref_table": "staff",
+        "ref_column": "staff_id"
+      }
+    ],
+    "referenced_by": [],
+    "indexes": [
+      {
+        "name": "idx_fk_staff_id",
+        "columns": "staff_id"
+      },
+      {
+        "name": "idx_fk_customer_id",
+        "columns": "customer_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: payment\n[TIPO]: BASE TABLE\n\n## Colunas\n- payment_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- customer_id (INT UNSIGNED) [FK -> customer.customer_id, NOT NULL]\n- staff_id (INT UNSIGNED) [FK -> staff.staff_id, NOT NULL]\n- rental_id (INT) [FK -> rental.rental_id, NULL, DEFAULT NULL]\n- amount (DECIMAL(5,2)) [NOT NULL]\n- payment_date (DATETIME) [NOT NULL]\n- last_update (TIMESTAMP) [NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: rental (via rental_id), customer (via customer_id), staff (via staff_id)\n- Referenciada por: nenhuma tabela\n\n## Índices\n- idx_fk_staff_id (staff_id)\n- idx_fk_customer_id (customer_id)"
+  },
+  {
+    "id": "sakila.rental",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "rental",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "rental_id",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "rental_date",
+        "data_type": "DATETIME",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "inventory_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "customer_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "return_date",
+        "data_type": "DATETIME",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "staff_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "rental_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "staff_id",
+        "ref_table": "staff",
+        "ref_column": "staff_id"
+      },
+      {
+        "column": "inventory_id",
+        "ref_table": "inventory",
+        "ref_column": "inventory_id"
+      },
+      {
+        "column": "customer_id",
+        "ref_table": "customer",
+        "ref_column": "customer_id"
+      }
+    ],
+    "referenced_by": [
+      "payment (via rental_id)"
+    ],
+    "indexes": [
+      {
+        "name": "unnamed_idx",
+        "columns": "rental_date, inventory_id, customer_id"
+      },
+      {
+        "name": "idx_fk_inventory_id",
+        "columns": "inventory_id"
+      },
+      {
+        "name": "idx_fk_customer_id",
+        "columns": "customer_id"
+      },
+      {
+        "name": "idx_fk_staff_id",
+        "columns": "staff_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: rental\n[TIPO]: BASE TABLE\n\n## Colunas\n- rental_id (INT) [PK, AUTO_INCREMENT, NOT NULL]\n- rental_date (DATETIME) [NOT NULL]\n- inventory_id (INT UNSIGNED) [FK -> inventory.inventory_id, NOT NULL]\n- customer_id (INT UNSIGNED) [FK -> customer.customer_id, NOT NULL]\n- return_date (DATETIME) [NULL, DEFAULT NULL]\n- staff_id (INT UNSIGNED) [FK -> staff.staff_id, NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: staff (via staff_id), inventory (via inventory_id), customer (via customer_id)\n- Referenciada por: payment (via rental_id)\n\n## Índices\n- unnamed_idx (rental_date, inventory_id, customer_id)\n- idx_fk_inventory_id (inventory_id)\n- idx_fk_customer_id (customer_id)\n- idx_fk_staff_id (staff_id)"
+  },
+  {
+    "id": "sakila.staff",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "staff",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "staff_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "first_name",
+        "data_type": "VARCHAR(45)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_name",
+        "data_type": "VARCHAR(45)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "address_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "picture",
+        "data_type": "MEDIUMBLOB",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "email",
+        "data_type": "VARCHAR(50)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "store_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "active",
+        "data_type": "BOOLEAN",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "TRUE",
+        "is_pk": false
+      },
+      {
+        "name": "username",
+        "data_type": "VARCHAR(16)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "password",
+        "data_type": "VARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": "NULL",
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "staff_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "store_id",
+        "ref_table": "store",
+        "ref_column": "store_id"
+      },
+      {
+        "column": "address_id",
+        "ref_table": "address",
+        "ref_column": "address_id"
+      }
+    ],
+    "referenced_by": [
+      "payment (via staff_id)",
+      "rental (via staff_id)",
+      "store (via manager_staff_id)"
+    ],
+    "indexes": [
+      {
+        "name": "idx_fk_store_id",
+        "columns": "store_id"
+      },
+      {
+        "name": "idx_fk_address_id",
+        "columns": "address_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: staff\n[TIPO]: BASE TABLE\n\n## Colunas\n- staff_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- first_name (VARCHAR(45)) [NOT NULL]\n- last_name (VARCHAR(45)) [NOT NULL]\n- address_id (INT UNSIGNED) [FK -> address.address_id, NOT NULL]\n- picture (MEDIUMBLOB) [NULL, DEFAULT NULL]\n- email (VARCHAR(50)) [NULL, DEFAULT NULL]\n- store_id (INT UNSIGNED) [FK -> store.store_id, NOT NULL]\n- active (BOOLEAN) [NOT NULL, DEFAULT TRUE]\n- username (VARCHAR(16)) [NOT NULL]\n- password (VARCHAR(40)) [NULL, DEFAULT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: store (via store_id), address (via address_id)\n- Referenciada por: payment (via staff_id), rental (via staff_id), store (via manager_staff_id)\n\n## Índices\n- idx_fk_store_id (store_id)\n- idx_fk_address_id (address_id)"
+  },
+  {
+    "id": "sakila.store",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "store",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "store_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": true,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "manager_staff_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "address_id",
+        "data_type": "INT UNSIGNED",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "last_update",
+        "data_type": "TIMESTAMP",
+        "nullable": false,
+        "auto_increment": false,
+        "default": "CURRENT_TIMESTAMP",
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "store_id"
+    ],
+    "foreign_keys": [
+      {
+        "column": "manager_staff_id",
+        "ref_table": "staff",
+        "ref_column": "staff_id"
+      },
+      {
+        "column": "address_id",
+        "ref_table": "address",
+        "ref_column": "address_id"
+      }
+    ],
+    "referenced_by": [
+      "customer (via store_id)",
+      "inventory (via store_id)",
+      "staff (via store_id)"
+    ],
+    "indexes": [
+      {
+        "name": "idx_unique_manager",
+        "columns": "manager_staff_id"
+      },
+      {
+        "name": "idx_fk_address_id",
+        "columns": "address_id"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: store\n[TIPO]: BASE TABLE\n\n## Colunas\n- store_id (INT UNSIGNED) [PK, AUTO_INCREMENT, NOT NULL]\n- manager_staff_id (INT UNSIGNED) [FK -> staff.staff_id, NOT NULL]\n- address_id (INT UNSIGNED) [FK -> address.address_id, NOT NULL]\n- last_update (TIMESTAMP) [NOT NULL, DEFAULT CURRENT_TIMESTAMP]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: staff (via manager_staff_id), address (via address_id)\n- Referenciada por: customer (via store_id), inventory (via store_id), staff (via store_id)\n\n## Índices\n- idx_unique_manager (manager_staff_id)\n- idx_fk_address_id (address_id)"
+  },
+  {
+    "id": "sakila.customer_list",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "customer_list",
+    "object_type": "VIEW",
+    "columns": [],
+    "primary_keys": [],
+    "foreign_keys": [],
+    "referenced_by": [],
+    "indexes": [],
+    "view_sql": "SELECT cu.customer_id AS ID, CONCAT(cu.first_name, _utf8' ', cu.last_name) AS name, a.address AS address, a.postal_code AS `zip code`, a.phone AS phone, city.city AS city, country.country AS country, IF(cu.active, _utf8'active',_utf8'') AS notes, cu.store_id AS SID FROM customer AS cu JOIN address AS a ON cu.address_id = a.address_id JOIN city ON a.city_id = city.city_id JOIN country ON city.country_id = country.country_id",
+    "view_sources": [
+      "customer",
+      "address",
+      "city",
+      "country"
+    ],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: customer_list\n[TIPO]: VIEW\n\n## Tabelas Consultadas pela View\n- Origens: customer, address, city, country\n\n## Definição SQL\nSELECT cu.customer_id AS ID, CONCAT(cu.first_name, _utf8' ', cu.last_name) AS name, a.address AS address, a.postal_code AS `zip code`, a.phone AS phone, city.city AS city, country.country AS country, IF(cu.active, _utf8'active',_utf8'') AS notes, cu.store_id AS SID FROM customer AS cu JOIN address AS a ON cu.address_id = a.address_id JOIN city ON a.city_id = city.city_id JOIN country ON city.country_id = country.country_id"
+  },
+  {
+    "id": "sakila.film_list",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "film_list",
+    "object_type": "VIEW",
+    "columns": [],
+    "primary_keys": [],
+    "foreign_keys": [],
+    "referenced_by": [],
+    "indexes": [],
+    "view_sql": "SELECT film.film_id AS FID, film.title AS title, film.description AS description, category.name AS category, film.rental_rate AS price, film.length AS length, film.rating AS rating, GROUP_CONCAT(CONCAT(actor.first_name, _utf8' ', actor.last_name) SEPARATOR ', ') AS actors FROM category LEFT JOIN film_category ON category.category_id = film_category.category_id LEFT JOIN film ON film_category.film_id = film.film_id JOIN film_actor ON film.film_id = film_actor.film_id JOIN actor ON film_actor.actor_id = actor.actor_id GROUP BY film.film_id, film.title, film.description, film.rental_rate, film.length, film.rating, category.name",
+    "view_sources": [
+      "category",
+      "film_category",
+      "film",
+      "film_actor",
+      "actor"
+    ],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: film_list\n[TIPO]: VIEW\n\n## Tabelas Consultadas pela View\n- Origens: category, film_category, film, film_actor, actor\n\n## Definição SQL\nSELECT film.film_id AS FID, film.title AS title, film.description AS description, category.name AS category, film.rental_rate AS price, film.length AS length, film.rating AS rating, GROUP_CONCAT(CONCAT(actor.first_name, _utf8' ', actor.last_name) SEPARATOR ', ') AS actors FROM category LEFT JOIN film_category ON category.category_id = film_category.category_id LEFT JOIN film ON film_category.film_id = film.film_id JOIN film_actor ON film.film_id = film_actor.film_id JOIN actor ON film_actor.actor_id = actor.actor_id GROUP BY film.film_id, film.title, film.description, film.rental_rate, film.length, film.rating, category.name"
+  },
+  {
+    "id": "sakila.nicer_but_slower_film_list",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "nicer_but_slower_film_list",
+    "object_type": "VIEW",
+    "columns": [],
+    "primary_keys": [],
+    "foreign_keys": [],
+    "referenced_by": [],
+    "indexes": [],
+    "view_sql": "SELECT film.film_id AS FID, film.title AS title, film.description AS description, category.name AS category, film.rental_rate AS price, film.length AS length, film.rating AS rating, GROUP_CONCAT(CONCAT(CONCAT(UCASE(SUBSTR(actor.first_name,1,1)), LCASE(SUBSTR(actor.first_name,2,LENGTH(actor.first_name))),_utf8' ',CONCAT(UCASE(SUBSTR(actor.last_name,1,1)), LCASE(SUBSTR(actor.last_name,2,LENGTH(actor.last_name)))))) SEPARATOR ', ') AS actors FROM category LEFT JOIN film_category ON category.category_id = film_category.category_id LEFT JOIN film ON film_category.film_id = film.film_id JOIN film_actor ON film.film_id = film_actor.film_id JOIN actor ON film_actor.actor_id = actor.actor_id GROUP BY film.film_id, film.title, film.description, film.rental_rate, film.length, film.rating, category.name",
+    "view_sources": [
+      "category",
+      "film_category",
+      "film",
+      "film_actor",
+      "actor"
+    ],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: nicer_but_slower_film_list\n[TIPO]: VIEW\n\n## Tabelas Consultadas pela View\n- Origens: category, film_category, film, film_actor, actor\n\n## Definição SQL\nSELECT film.film_id AS FID, film.title AS title, film.description AS description, category.name AS category, film.rental_rate AS price, film.length AS length, film.rating AS rating, GROUP_CONCAT(CONCAT(CONCAT(UCASE(SUBSTR(actor.first_name,1,1)), LCASE(SUBSTR(actor.first_name,2,LENGTH(actor.first_name))),_utf8' ',CONCAT(UCASE(SUBSTR(actor.last_name,1,1)), LCASE(SUBSTR(actor.last_name,2,LENGTH(actor.last_name)))))) SEPARATOR ', ') AS actors FROM category LEFT JOIN film_category ON category.category_id = film_category.category_id LEFT JOIN film ON film_category.film_id = film.film_id JOIN film_actor ON film.film_id = film_actor.film_id JOIN actor ON film_actor.actor_id = actor.actor_id GROUP BY film.film_id, film.title, film.description, film.rental_rate, film.length, film.rating, category.name"
+  },
+  {
+    "id": "sakila.staff_list",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "staff_list",
+    "object_type": "VIEW",
+    "columns": [],
+    "primary_keys": [],
+    "foreign_keys": [],
+    "referenced_by": [],
+    "indexes": [],
+    "view_sql": "SELECT s.staff_id AS ID, CONCAT(s.first_name, _utf8' ', s.last_name) AS name, a.address AS address, a.postal_code AS `zip code`, a.phone AS phone, city.city AS city, country.country AS country, s.store_id AS SID FROM staff AS s JOIN address AS a ON s.address_id = a.address_id JOIN city ON a.city_id = city.city_id JOIN country ON city.country_id = country.country_id",
+    "view_sources": [
+      "staff",
+      "address",
+      "city",
+      "country"
+    ],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: staff_list\n[TIPO]: VIEW\n\n## Tabelas Consultadas pela View\n- Origens: staff, address, city, country\n\n## Definição SQL\nSELECT s.staff_id AS ID, CONCAT(s.first_name, _utf8' ', s.last_name) AS name, a.address AS address, a.postal_code AS `zip code`, a.phone AS phone, city.city AS city, country.country AS country, s.store_id AS SID FROM staff AS s JOIN address AS a ON s.address_id = a.address_id JOIN city ON a.city_id = city.city_id JOIN country ON city.country_id = country.country_id"
+  },
+  {
+    "id": "sakila.sales_by_store",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "sales_by_store",
+    "object_type": "VIEW",
+    "columns": [],
+    "primary_keys": [],
+    "foreign_keys": [],
+    "referenced_by": [],
+    "indexes": [],
+    "view_sql": "SELECT CONCAT(c.city, _utf8',', cy.country) AS store , CONCAT(m.first_name, _utf8' ', m.last_name) AS manager , SUM(p.amount) AS total_sales FROM payment AS p INNER JOIN rental AS r ON p.rental_id = r.rental_id INNER JOIN inventory AS i ON r.inventory_id = i.inventory_id INNER JOIN store AS s ON i.store_id = s.store_id INNER JOIN address AS a ON s.address_id = a.address_id INNER JOIN city AS c ON a.city_id = c.city_id INNER JOIN country AS cy ON c.country_id = cy.country_id INNER JOIN staff AS m ON s.manager_staff_id = m.staff_id GROUP BY s.store_id ORDER BY cy.country, c.city",
+    "view_sources": [
+      "payment",
+      "rental",
+      "inventory",
+      "store",
+      "address",
+      "city",
+      "country",
+      "staff"
+    ],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: sales_by_store\n[TIPO]: VIEW\n\n## Tabelas Consultadas pela View\n- Origens: payment, rental, inventory, store, address, city, country, staff\n\n## Definição SQL\nSELECT CONCAT(c.city, _utf8',', cy.country) AS store , CONCAT(m.first_name, _utf8' ', m.last_name) AS manager , SUM(p.amount) AS total_sales FROM payment AS p INNER JOIN rental AS r ON p.rental_id = r.rental_id INNER JOIN inventory AS i ON r.inventory_id = i.inventory_id INNER JOIN store AS s ON i.store_id = s.store_id INNER JOIN address AS a ON s.address_id = a.address_id INNER JOIN city AS c ON a.city_id = c.city_id INNER JOIN country AS cy ON c.country_id = cy.country_id INNER JOIN staff AS m ON s.manager_staff_id = m.staff_id GROUP BY s.store_id ORDER BY cy.country, c.city"
+  },
+  {
+    "id": "sakila.sales_by_film_category",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "sales_by_film_category",
+    "object_type": "VIEW",
+    "columns": [],
+    "primary_keys": [],
+    "foreign_keys": [],
+    "referenced_by": [],
+    "indexes": [],
+    "view_sql": "SELECT c.name AS category , SUM(p.amount) AS total_sales FROM payment AS p INNER JOIN rental AS r ON p.rental_id = r.rental_id INNER JOIN inventory AS i ON r.inventory_id = i.inventory_id INNER JOIN film AS f ON i.film_id = f.film_id INNER JOIN film_category AS fc ON f.film_id = fc.film_id INNER JOIN category AS c ON fc.category_id = c.category_id GROUP BY c.name ORDER BY total_sales DESC",
+    "view_sources": [
+      "payment",
+      "rental",
+      "inventory",
+      "film",
+      "film_category",
+      "category"
+    ],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: sales_by_film_category\n[TIPO]: VIEW\n\n## Tabelas Consultadas pela View\n- Origens: payment, rental, inventory, film, film_category, category\n\n## Definição SQL\nSELECT c.name AS category , SUM(p.amount) AS total_sales FROM payment AS p INNER JOIN rental AS r ON p.rental_id = r.rental_id INNER JOIN inventory AS i ON r.inventory_id = i.inventory_id INNER JOIN film AS f ON i.film_id = f.film_id INNER JOIN film_category AS fc ON f.film_id = fc.film_id INNER JOIN category AS c ON fc.category_id = c.category_id GROUP BY c.name ORDER BY total_sales DESC"
+  },
+  {
+    "id": "sakila.actor_info",
+    "db": "sakila",
+    "domain": "Locadora de Filmes (MySQL/MariaDB Sample)",
+    "object_name": "actor_info",
+    "object_type": "VIEW",
+    "columns": [],
+    "primary_keys": [],
+    "foreign_keys": [],
+    "referenced_by": [],
+    "indexes": [],
+    "view_sql": "SELECT a.actor_id, a.first_name, a.last_name, GROUP_CONCAT(DISTINCT CONCAT(c.name, ': ', (SELECT GROUP_CONCAT(f.title ORDER BY f.title SEPARATOR ', ') FROM sakila.film f INNER JOIN sakila.film_category fc ON f.film_id = fc.film_id INNER JOIN sakila.film_actor fa ON f.film_id = fa.film_id WHERE fc.category_id = c.category_id AND fa.actor_id = a.actor_id ) ) ORDER BY c.name SEPARATOR '",
+    "view_sources": [
+      "film",
+      "film_category",
+      "film_actor"
+    ],
+    "chunk_text": "[BANCO]: sakila (Locadora de Filmes (MySQL/MariaDB Sample))\n[OBJETO]: actor_info\n[TIPO]: VIEW\n\n## Tabelas Consultadas pela View\n- Origens: film, film_category, film_actor\n\n## Definição SQL\nSELECT a.actor_id, a.first_name, a.last_name, GROUP_CONCAT(DISTINCT CONCAT(c.name, ': ', (SELECT GROUP_CONCAT(f.title ORDER BY f.title SEPARATOR ', ') FROM sakila.film f INNER JOIN sakila.film_category fc ON f.film_id = fc.film_id INNER JOIN sakila.film_actor fa ON f.film_id = fa.film_id WHERE fc.category_id = c.category_id AND fa.actor_id = a.actor_id ) ) ORDER BY c.name SEPARATOR '"
+  },
+  {
+    "id": "chinook.Album",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "Album",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "AlbumId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "Title",
+        "data_type": "NVARCHAR(160)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "ArtistId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "AlbumId"
+    ],
+    "foreign_keys": [
+      {
+        "column": "ArtistId",
+        "ref_table": "Artist",
+        "ref_column": "ArtistId"
+      }
+    ],
+    "referenced_by": [
+      "Track (via AlbumId)"
+    ],
+    "indexes": [
+      {
+        "name": "IFK_AlbumArtistId",
+        "columns": "ArtistId"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: Album\n[TIPO]: BASE TABLE\n\n## Colunas\n- AlbumId (INT) [PK, NOT NULL]\n- Title (NVARCHAR(160)) [NOT NULL]\n- ArtistId (INT) [FK -> Artist.ArtistId, NOT NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: Artist (via ArtistId)\n- Referenciada por: Track (via AlbumId)\n\n## Índices\n- IFK_AlbumArtistId (ArtistId)"
+  },
+  {
+    "id": "chinook.Artist",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "Artist",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "ArtistId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "Name",
+        "data_type": "NVARCHAR(120)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "ArtistId"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [
+      "Album (via ArtistId)"
+    ],
+    "indexes": [],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: Artist\n[TIPO]: BASE TABLE\n\n## Colunas\n- ArtistId (INT) [PK, NOT NULL]\n- Name (NVARCHAR(120)) [NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: Album (via ArtistId)\n\n## Índices\n- Apenas índice de chave primária"
+  },
+  {
+    "id": "chinook.Customer",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "Customer",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "CustomerId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "FirstName",
+        "data_type": "NVARCHAR(40)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "LastName",
+        "data_type": "NVARCHAR(20)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Company",
+        "data_type": "NVARCHAR(80)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Address",
+        "data_type": "NVARCHAR(70)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "City",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "State",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Country",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "PostalCode",
+        "data_type": "NVARCHAR(10)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Phone",
+        "data_type": "NVARCHAR(24)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Fax",
+        "data_type": "NVARCHAR(24)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Email",
+        "data_type": "NVARCHAR(60)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "SupportRepId",
+        "data_type": "INT",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "CustomerId"
+    ],
+    "foreign_keys": [
+      {
+        "column": "SupportRepId",
+        "ref_table": "Employee",
+        "ref_column": "EmployeeId"
+      }
+    ],
+    "referenced_by": [
+      "Invoice (via CustomerId)"
+    ],
+    "indexes": [
+      {
+        "name": "IFK_CustomerSupportRepId",
+        "columns": "SupportRepId"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: Customer\n[TIPO]: BASE TABLE\n\n## Colunas\n- CustomerId (INT) [PK, NOT NULL]\n- FirstName (NVARCHAR(40)) [NOT NULL]\n- LastName (NVARCHAR(20)) [NOT NULL]\n- Company (NVARCHAR(80)) [NULL]\n- Address (NVARCHAR(70)) [NULL]\n- City (NVARCHAR(40)) [NULL]\n- State (NVARCHAR(40)) [NULL]\n- Country (NVARCHAR(40)) [NULL]\n- PostalCode (NVARCHAR(10)) [NULL]\n- Phone (NVARCHAR(24)) [NULL]\n- Fax (NVARCHAR(24)) [NULL]\n- Email (NVARCHAR(60)) [NOT NULL]\n- SupportRepId (INT) [FK -> Employee.EmployeeId, NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: Employee (via SupportRepId)\n- Referenciada por: Invoice (via CustomerId)\n\n## Índices\n- IFK_CustomerSupportRepId (SupportRepId)"
+  },
+  {
+    "id": "chinook.Employee",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "Employee",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "EmployeeId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "LastName",
+        "data_type": "NVARCHAR(20)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "FirstName",
+        "data_type": "NVARCHAR(20)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Title",
+        "data_type": "NVARCHAR(30)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "ReportsTo",
+        "data_type": "INT",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "BirthDate",
+        "data_type": "DATETIME",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "HireDate",
+        "data_type": "DATETIME",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Address",
+        "data_type": "NVARCHAR(70)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "City",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "State",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Country",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "PostalCode",
+        "data_type": "NVARCHAR(10)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Phone",
+        "data_type": "NVARCHAR(24)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Fax",
+        "data_type": "NVARCHAR(24)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Email",
+        "data_type": "NVARCHAR(60)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "EmployeeId"
+    ],
+    "foreign_keys": [
+      {
+        "column": "ReportsTo",
+        "ref_table": "Employee",
+        "ref_column": "EmployeeId"
+      }
+    ],
+    "referenced_by": [
+      "Customer (via SupportRepId)",
+      "Employee (via ReportsTo)"
+    ],
+    "indexes": [
+      {
+        "name": "IFK_EmployeeReportsTo",
+        "columns": "ReportsTo"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: Employee\n[TIPO]: BASE TABLE\n\n## Colunas\n- EmployeeId (INT) [PK, NOT NULL]\n- LastName (NVARCHAR(20)) [NOT NULL]\n- FirstName (NVARCHAR(20)) [NOT NULL]\n- Title (NVARCHAR(30)) [NULL]\n- ReportsTo (INT) [FK -> Employee.EmployeeId, NULL]\n- BirthDate (DATETIME) [NULL]\n- HireDate (DATETIME) [NULL]\n- Address (NVARCHAR(70)) [NULL]\n- City (NVARCHAR(40)) [NULL]\n- State (NVARCHAR(40)) [NULL]\n- Country (NVARCHAR(40)) [NULL]\n- PostalCode (NVARCHAR(10)) [NULL]\n- Phone (NVARCHAR(24)) [NULL]\n- Fax (NVARCHAR(24)) [NULL]\n- Email (NVARCHAR(60)) [NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: Employee (via ReportsTo)\n- Referenciada por: Customer (via SupportRepId), Employee (via ReportsTo)\n\n## Índices\n- IFK_EmployeeReportsTo (ReportsTo)"
+  },
+  {
+    "id": "chinook.Genre",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "Genre",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "GenreId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "Name",
+        "data_type": "NVARCHAR(120)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "GenreId"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [
+      "Track (via GenreId)"
+    ],
+    "indexes": [],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: Genre\n[TIPO]: BASE TABLE\n\n## Colunas\n- GenreId (INT) [PK, NOT NULL]\n- Name (NVARCHAR(120)) [NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: Track (via GenreId)\n\n## Índices\n- Apenas índice de chave primária"
+  },
+  {
+    "id": "chinook.Invoice",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "Invoice",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "InvoiceId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "CustomerId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "InvoiceDate",
+        "data_type": "DATETIME",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "BillingAddress",
+        "data_type": "NVARCHAR(70)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "BillingCity",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "BillingState",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "BillingCountry",
+        "data_type": "NVARCHAR(40)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "BillingPostalCode",
+        "data_type": "NVARCHAR(10)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Total",
+        "data_type": "NUMERIC(10,2)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "InvoiceId"
+    ],
+    "foreign_keys": [
+      {
+        "column": "CustomerId",
+        "ref_table": "Customer",
+        "ref_column": "CustomerId"
+      }
+    ],
+    "referenced_by": [
+      "InvoiceLine (via InvoiceId)"
+    ],
+    "indexes": [
+      {
+        "name": "IFK_InvoiceCustomerId",
+        "columns": "CustomerId"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: Invoice\n[TIPO]: BASE TABLE\n\n## Colunas\n- InvoiceId (INT) [PK, NOT NULL]\n- CustomerId (INT) [FK -> Customer.CustomerId, NOT NULL]\n- InvoiceDate (DATETIME) [NOT NULL]\n- BillingAddress (NVARCHAR(70)) [NULL]\n- BillingCity (NVARCHAR(40)) [NULL]\n- BillingState (NVARCHAR(40)) [NULL]\n- BillingCountry (NVARCHAR(40)) [NULL]\n- BillingPostalCode (NVARCHAR(10)) [NULL]\n- Total (NUMERIC(10,2)) [NOT NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: Customer (via CustomerId)\n- Referenciada por: InvoiceLine (via InvoiceId)\n\n## Índices\n- IFK_InvoiceCustomerId (CustomerId)"
+  },
+  {
+    "id": "chinook.InvoiceLine",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "InvoiceLine",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "InvoiceLineId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "InvoiceId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "TrackId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "UnitPrice",
+        "data_type": "NUMERIC(10,2)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Quantity",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "InvoiceLineId"
+    ],
+    "foreign_keys": [
+      {
+        "column": "InvoiceId",
+        "ref_table": "Invoice",
+        "ref_column": "InvoiceId"
+      },
+      {
+        "column": "TrackId",
+        "ref_table": "Track",
+        "ref_column": "TrackId"
+      }
+    ],
+    "referenced_by": [],
+    "indexes": [
+      {
+        "name": "IFK_InvoiceLineInvoiceId",
+        "columns": "InvoiceId"
+      },
+      {
+        "name": "IFK_InvoiceLineTrackId",
+        "columns": "TrackId"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: InvoiceLine\n[TIPO]: BASE TABLE\n\n## Colunas\n- InvoiceLineId (INT) [PK, NOT NULL]\n- InvoiceId (INT) [FK -> Invoice.InvoiceId, NOT NULL]\n- TrackId (INT) [FK -> Track.TrackId, NOT NULL]\n- UnitPrice (NUMERIC(10,2)) [NOT NULL]\n- Quantity (INT) [NOT NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: Invoice (via InvoiceId), Track (via TrackId)\n- Referenciada por: nenhuma tabela\n\n## Índices\n- IFK_InvoiceLineInvoiceId (InvoiceId)\n- IFK_InvoiceLineTrackId (TrackId)"
+  },
+  {
+    "id": "chinook.MediaType",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "MediaType",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "MediaTypeId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "Name",
+        "data_type": "NVARCHAR(120)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "MediaTypeId"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [
+      "Track (via MediaTypeId)"
+    ],
+    "indexes": [],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: MediaType\n[TIPO]: BASE TABLE\n\n## Colunas\n- MediaTypeId (INT) [PK, NOT NULL]\n- Name (NVARCHAR(120)) [NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: Track (via MediaTypeId)\n\n## Índices\n- Apenas índice de chave primária"
+  },
+  {
+    "id": "chinook.Playlist",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "Playlist",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "PlaylistId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "Name",
+        "data_type": "NVARCHAR(120)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "PlaylistId"
+    ],
+    "foreign_keys": [],
+    "referenced_by": [
+      "PlaylistTrack (via PlaylistId)"
+    ],
+    "indexes": [],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: Playlist\n[TIPO]: BASE TABLE\n\n## Colunas\n- PlaylistId (INT) [PK, NOT NULL]\n- Name (NVARCHAR(120)) [NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: nenhuma tabela\n- Referenciada por: PlaylistTrack (via PlaylistId)\n\n## Índices\n- Apenas índice de chave primária"
+  },
+  {
+    "id": "chinook.PlaylistTrack",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "PlaylistTrack",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "PlaylistId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "TrackId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      }
+    ],
+    "primary_keys": [
+      "PlaylistId",
+      "TrackId"
+    ],
+    "foreign_keys": [
+      {
+        "column": "PlaylistId",
+        "ref_table": "Playlist",
+        "ref_column": "PlaylistId"
+      },
+      {
+        "column": "TrackId",
+        "ref_table": "Track",
+        "ref_column": "TrackId"
+      }
+    ],
+    "referenced_by": [],
+    "indexes": [
+      {
+        "name": "IFK_PlaylistTrackPlaylistId",
+        "columns": "PlaylistId"
+      },
+      {
+        "name": "IFK_PlaylistTrackTrackId",
+        "columns": "TrackId"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: PlaylistTrack\n[TIPO]: BASE TABLE\n\n## Colunas\n- PlaylistId (INT) [PK, FK -> Playlist.PlaylistId, NOT NULL]\n- TrackId (INT) [PK, FK -> Track.TrackId, NOT NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: Playlist (via PlaylistId), Track (via TrackId)\n- Referenciada por: nenhuma tabela\n\n## Índices\n- IFK_PlaylistTrackPlaylistId (PlaylistId)\n- IFK_PlaylistTrackTrackId (TrackId)"
+  },
+  {
+    "id": "chinook.Track",
+    "db": "chinook",
+    "domain": "Loja de Música Digital (MySQL/MariaDB Sample)",
+    "object_name": "Track",
+    "object_type": "BASE TABLE",
+    "columns": [
+      {
+        "name": "TrackId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": true
+      },
+      {
+        "name": "Name",
+        "data_type": "NVARCHAR(200)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "AlbumId",
+        "data_type": "INT",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "MediaTypeId",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "GenreId",
+        "data_type": "INT",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Composer",
+        "data_type": "NVARCHAR(220)",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Milliseconds",
+        "data_type": "INT",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "Bytes",
+        "data_type": "INT",
+        "nullable": true,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      },
+      {
+        "name": "UnitPrice",
+        "data_type": "NUMERIC(10,2)",
+        "nullable": false,
+        "auto_increment": false,
+        "default": null,
+        "is_pk": false
+      }
+    ],
+    "primary_keys": [
+      "TrackId"
+    ],
+    "foreign_keys": [
+      {
+        "column": "AlbumId",
+        "ref_table": "Album",
+        "ref_column": "AlbumId"
+      },
+      {
+        "column": "GenreId",
+        "ref_table": "Genre",
+        "ref_column": "GenreId"
+      },
+      {
+        "column": "MediaTypeId",
+        "ref_table": "MediaType",
+        "ref_column": "MediaTypeId"
+      }
+    ],
+    "referenced_by": [
+      "InvoiceLine (via TrackId)",
+      "PlaylistTrack (via TrackId)"
+    ],
+    "indexes": [
+      {
+        "name": "IFK_TrackAlbumId",
+        "columns": "AlbumId"
+      },
+      {
+        "name": "IFK_TrackGenreId",
+        "columns": "GenreId"
+      },
+      {
+        "name": "IFK_TrackMediaTypeId",
+        "columns": "MediaTypeId"
+      }
+    ],
+    "view_sql": null,
+    "view_sources": [],
+    "chunk_text": "[BANCO]: chinook (Loja de Música Digital (MySQL/MariaDB Sample))\n[OBJETO]: Track\n[TIPO]: BASE TABLE\n\n## Colunas\n- TrackId (INT) [PK, NOT NULL]\n- Name (NVARCHAR(200)) [NOT NULL]\n- AlbumId (INT) [FK -> Album.AlbumId, NULL]\n- MediaTypeId (INT) [FK -> MediaType.MediaTypeId, NOT NULL]\n- GenreId (INT) [FK -> Genre.GenreId, NULL]\n- Composer (NVARCHAR(220)) [NULL]\n- Milliseconds (INT) [NOT NULL]\n- Bytes (INT) [NULL]\n- UnitPrice (NUMERIC(10,2)) [NOT NULL]\n\n## Relacionamentos (Chaves Estrangeiras)\n- Aponta para: Album (via AlbumId), Genre (via GenreId), MediaType (via MediaTypeId)\n- Referenciada por: InvoiceLine (via TrackId), PlaylistTrack (via TrackId)\n\n## Índices\n- IFK_TrackAlbumId (AlbumId)\n- IFK_TrackGenreId (GenreId)\n- IFK_TrackMediaTypeId (MediaTypeId)"
+  }
+]

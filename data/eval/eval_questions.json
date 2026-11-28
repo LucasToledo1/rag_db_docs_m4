@@ -1,0 +1,367 @@
+[
+    {
+        "id": "Q01",
+        "category": "direta",
+        "question": "Quais colunas armazenam o endereço e o código postal dos clientes na locadora Sakila?",
+        "expected_objects": [
+            "sakila.address",
+            "sakila.customer"
+        ]
+    },
+    {
+        "id": "Q02",
+        "category": "direta",
+        "question": "Qual tabela da loja de música Chinook guarda as faixas musicais com duração em milissegundos e preço unitário?",
+        "expected_objects": [
+            "chinook.Track"
+        ]
+    },
+    {
+        "id": "Q03",
+        "category": "direta",
+        "question": "Onde ficam armazenados a classificação indicativa, a taxa de locação e o custo de reposição dos filmes no Sakila?",
+        "expected_objects": [
+            "sakila.film"
+        ]
+    },
+    {
+        "id": "Q04",
+        "category": "direta",
+        "question": "Qual tabela do Chinook registra o cargo, a data de contratação e a hierarquia de subordinação dos funcionários?",
+        "expected_objects": [
+            "chinook.Employee"
+        ]
+    },
+    {
+        "id": "Q05",
+        "category": "direta",
+        "question": "Onde ficam salvos o nome de usuário, a senha e o e-mail dos funcionários da locadora Sakila?",
+        "expected_objects": [
+            "sakila.staff"
+        ]
+    },
+    {
+        "id": "Q06",
+        "category": "direta",
+        "question": "Quais tabelas do Chinook armazenam os nomes dos artistas e os títulos dos álbuns vinculados a eles?",
+        "expected_objects": [
+            "chinook.Artist",
+            "chinook.Album"
+        ]
+    },
+    {
+        "id": "Q07",
+        "category": "direta",
+        "question": "Qual tabela do Sakila cataloga os idiomas disponíveis para os filmes?",
+        "expected_objects": [
+            "sakila.language"
+        ]
+    },
+    {
+        "id": "Q08",
+        "category": "direta",
+        "question": "Qual tabela do Chinook identifica o formato de mídia das faixas de áudio?",
+        "expected_objects": [
+            "chinook.MediaType"
+        ]
+    },
+    {
+        "id": "Q09",
+        "category": "direta",
+        "question": "Qual view do Sakila já consolida o total de vendas agrupado por categoria de filme?",
+        "expected_objects": [
+            "sakila.sales_by_film_category"
+        ]
+    },
+    {
+        "id": "Q10",
+        "category": "direta",
+        "question": "Qual tabela armazena o identificador e o nome das playlists cadastradas no banco Chinook?",
+        "expected_objects": [
+            "chinook.Playlist"
+        ]
+    },
+    {
+        "id": "Q11",
+        "category": "semantica_pt_en",
+        "question": "Onde fica controlado o estoque físico de exemplares de filmes disponíveis em cada filial?",
+        "expected_objects": [
+            "sakila.inventory",
+            "sakila.store"
+        ]
+    },
+    {
+        "id": "Q12",
+        "category": "semantica_pt_en",
+        "question": "Como a loja de música vincula cada comprador ao atendente de suporte responsável pela conta?",
+        "expected_objects": [
+            "chinook.Employee",
+            "chinook.Customer"
+        ]
+    },
+    {
+        "id": "Q13",
+        "category": "semantica_pt_en",
+        "question": "Em qual estrutura ficam registradas as datas de retirada e devolução dos títulos emprestados na locadora?",
+        "expected_objects": [
+            "sakila.rental"
+        ]
+    },
+    {
+        "id": "Q14",
+        "category": "semantica_pt_en",
+        "question": "Onde encontro o compositor de uma canção e o estilo musical ao qual ela pertence?",
+        "expected_objects": [
+            "chinook.Track",
+            "chinook.Genre"
+        ]
+    },
+    {
+        "id": "Q15",
+        "category": "semantica_pt_en",
+        "question": "Qual estrutura guarda uma cópia dedicada de título e sinopse dos longas para buscas textuais?",
+        "expected_objects": [
+            "sakila.film_text"
+        ]
+    },
+    {
+        "id": "Q16",
+        "category": "semantica_pt_en",
+        "question": "Onde ficam gravados o endereço de cobrança e o montante final de cada pedido na loja de música?",
+        "expected_objects": [
+            "chinook.Invoice"
+        ]
+    },
+    {
+        "id": "Q17",
+        "category": "semantica_pt_en",
+        "question": "Como o cadastro geográfico da locadora separa municípios e nações?",
+        "expected_objects": [
+            "sakila.city",
+            "sakila.country"
+        ]
+    },
+    {
+        "id": "Q18",
+        "category": "semantica_pt_en",
+        "question": "Como o banco musical associa listas de reprodução personalizadas às músicas contidas em cada lista?",
+        "expected_objects": [
+            "chinook.Playlist",
+            "chinook.PlaylistTrack"
+        ]
+    },
+    {
+        "id": "Q19",
+        "category": "semantica_pt_en",
+        "question": "Quais estruturas permitem consultar o elenco completo que atuou em um determinado longa-metragem?",
+        "expected_objects": [
+            "sakila.actor",
+            "sakila.film_actor"
+        ]
+    },
+    {
+        "id": "Q20",
+        "category": "semantica_pt_en",
+        "question": "Onde fica detalhada a quantidade adquirida e o valor individual de cada item dentro de uma compra musical?",
+        "expected_objects": [
+            "chinook.InvoiceLine"
+        ]
+    },
+    {
+        "id": "Q21",
+        "category": "multi_hop_join",
+        "question": "Quais tabelas preciso relacionar para calcular o faturamento total por categoria de filme na locadora?",
+        "expected_objects": [
+            "sakila.payment",
+            "sakila.rental",
+            "sakila.inventory",
+            "sakila.film_category",
+            "sakila.category"
+        ]
+    },
+    {
+        "id": "Q22",
+        "category": "multi_hop_join",
+        "question": "Qual o caminho completo de tabelas para listar todos os artistas presentes em uma playlist específica?",
+        "expected_objects": [
+            "chinook.Playlist",
+            "chinook.PlaylistTrack",
+            "chinook.Track",
+            "chinook.Album",
+            "chinook.Artist"
+        ]
+    },
+    {
+        "id": "Q23",
+        "category": "multi_hop_join",
+        "question": "Quais tabelas conectam um cliente da locadora até o nome do país onde ele reside?",
+        "expected_objects": [
+            "sakila.customer",
+            "sakila.address",
+            "sakila.city",
+            "sakila.country"
+        ]
+    },
+    {
+        "id": "Q24",
+        "category": "multi_hop_join",
+        "question": "Como relacionar os itens faturados na loja de música para descobrir os gêneros musicais mais vendidos?",
+        "expected_objects": [
+            "chinook.InvoiceLine",
+            "chinook.Track",
+            "chinook.Genre"
+        ]
+    },
+    {
+        "id": "Q25",
+        "category": "multi_hop_join",
+        "question": "Qual o caminho de tabelas para listar os idiomas dos filmes em que um determinado ator participou?",
+        "expected_objects": [
+            "sakila.actor",
+            "sakila.film_actor",
+            "sakila.film",
+            "sakila.language"
+        ]
+    },
+    {
+        "id": "Q26",
+        "category": "multi_hop_join",
+        "question": "Quais tabelas devem ser relacionadas para calcular o total faturado em vendas por representante de suporte?",
+        "expected_objects": [
+            "chinook.Employee",
+            "chinook.Customer",
+            "chinook.Invoice"
+        ]
+    },
+    {
+        "id": "Q27",
+        "category": "multi_hop_join",
+        "question": "Quais tabelas preciso cruzar para saber quantas cópias de cada título de filme existem em cada unidade da locadora?",
+        "expected_objects": [
+            "sakila.store",
+            "sakila.inventory",
+            "sakila.film"
+        ]
+    },
+    {
+        "id": "Q28",
+        "category": "multi_hop_join",
+        "question": "Qual a sequência de junções para listar todas as faixas musicais já compradas por um cliente específico?",
+        "expected_objects": [
+            "chinook.Customer",
+            "chinook.Invoice",
+            "chinook.InvoiceLine",
+            "chinook.Track"
+        ]
+    },
+    {
+        "id": "Q29",
+        "category": "multi_hop_join",
+        "question": "Quais tabelas interligam um cliente da locadora aos títulos dos filmes que ele já alugou?",
+        "expected_objects": [
+            "sakila.customer",
+            "sakila.rental",
+            "sakila.inventory",
+            "sakila.film"
+        ]
+    },
+    {
+        "id": "Q30",
+        "category": "multi_hop_join",
+        "question": "Qual o caminho de tabelas necessário para somar o faturamento obtido por cada artista na loja de música?",
+        "expected_objects": [
+            "chinook.Artist",
+            "chinook.Album",
+            "chinook.Track",
+            "chinook.InvoiceLine"
+        ]
+    },
+    {
+        "id": "Q31",
+        "category": "desambiguacao",
+        "question": "Onde ficam registrados os valores das faturas e dos itens de compras de músicas digitais?",
+        "expected_objects": [
+            "chinook.Invoice",
+            "chinook.InvoiceLine"
+        ]
+    },
+    {
+        "id": "Q32",
+        "category": "desambiguacao",
+        "question": "Onde ficam registrados os pagamentos referentes a locações de filmes feitas por clientes?",
+        "expected_objects": [
+            "sakila.payment",
+            "sakila.rental"
+        ]
+    },
+    {
+        "id": "Q33",
+        "category": "desambiguacao",
+        "question": "Em qual tabela o cadastro de clientes já guarda endereço, cidade, país e empresa diretamente sem tabela auxiliar?",
+        "expected_objects": [
+            "chinook.Customer"
+        ]
+    },
+    {
+        "id": "Q34",
+        "category": "desambiguacao",
+        "question": "Em qual banco o cadastro do cliente referencia uma tabela separada para armazenar rua, bairro e CEP?",
+        "expected_objects": [
+            "sakila.customer",
+            "sakila.address"
+        ]
+    },
+    {
+        "id": "Q35",
+        "category": "desambiguacao",
+        "question": "Onde são cadastrados os colaboradores e os gerentes vinculados às lojas físicas da locadora?",
+        "expected_objects": [
+            "sakila.staff",
+            "sakila.store"
+        ]
+    },
+    {
+        "id": "Q36",
+        "category": "desambiguacao",
+        "question": "Qual tabela armazena os funcionários da empresa de música, incluindo título do cargo e superior direto?",
+        "expected_objects": [
+            "chinook.Employee"
+        ]
+    },
+    {
+        "id": "Q37",
+        "category": "desambiguacao",
+        "question": "Quais tabelas classificam os filmes da locadora em categorias temáticas?",
+        "expected_objects": [
+            "sakila.category",
+            "sakila.film_category"
+        ]
+    },
+    {
+        "id": "Q38",
+        "category": "desambiguacao",
+        "question": "Quais tabelas classificam o catálogo de músicas por gênero musical?",
+        "expected_objects": [
+            "chinook.Genre",
+            "chinook.Track"
+        ]
+    },
+    {
+        "id": "Q39",
+        "category": "desambiguacao",
+        "question": "Quais views prontas da locadora consolidam listagens formatadas de clientes e funcionários com endereço?",
+        "expected_objects": [
+            "sakila.customer_list",
+            "sakila.staff_list"
+        ]
+    },
+    {
+        "id": "Q40",
+        "category": "desambiguacao",
+        "question": "No catálogo digital de áudio, quais tabelas distinguem o tipo de arquivo de mídia usado por cada faixa?",
+        "expected_objects": [
+            "chinook.MediaType",
+            "chinook.Track"
+        ]
+    }
+]

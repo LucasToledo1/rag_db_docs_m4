@@ -1,0 +1,17 @@
+# Ambiente virtual Python
+.venv/
+venv/
+
+# Cache Python e Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Configurações locais de IDE e SO
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Modelos locais pesados baixados fora do cache padrão
+*.bin
+*.gguf
