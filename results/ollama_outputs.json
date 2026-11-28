@@ -1,0 +1,427 @@
+[
+  {
+    "id": "Q01",
+    "category": "direta",
+    "question": "Quais colunas armazenam o endereço e o código postal dos clientes na locadora Sakila?",
+    "expected_objects": [
+      "sakila.address",
+      "sakila.customer"
+    ],
+    "retrieved_top5": [
+      "sakila.address",
+      "sakila.store",
+      "sakila.customer_list",
+      "sakila.payment",
+      "sakila.sales_by_store"
+    ],
+    "recall_at_5": 0.5,
+    "answer": "As colunas que armazenam o endereço e o código postal dos clientes na locadora Sakila são:\n\n- `address` (tabela `address`)\n- `postal_code` (tabela `address`)\n\nEstas colunas estão presentes na tabela `address`, que é referenciada pela tabela `customer` através da chave estrangeira `address_id`.",
+    "latency_s": 44.09,
+    "tokens_per_s": 14.2,
+    "cited_count": 4,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q02",
+    "category": "direta",
+    "question": "Qual tabela da loja de música Chinook guarda as faixas musicais com duração em milissegundos e preço unitário?",
+    "expected_objects": [
+      "chinook.Track"
+    ],
+    "retrieved_top5": [
+      "chinook.Track",
+      "chinook.InvoiceLine",
+      "chinook.PlaylistTrack",
+      "chinook.Playlist",
+      "chinook.Genre"
+    ],
+    "recall_at_5": 1.0,
+    "answer": "A tabela que guarda as faixas musicais com duração em milissegundos e preço unitário é `chinook.track`.",
+    "latency_s": 4.64,
+    "tokens_per_s": 36.8,
+    "cited_count": 1,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q03",
+    "category": "direta",
+    "question": "Onde ficam armazenados a classificação indicativa, a taxa de locação e o custo de reposição dos filmes no Sakila?",
+    "expected_objects": [
+      "sakila.film"
+    ],
+    "retrieved_top5": [
+      "sakila.sales_by_film_category",
+      "sakila.nicer_but_slower_film_list",
+      "sakila.sales_by_store",
+      "sakila.film_list",
+      "sakila.actor_info"
+    ],
+    "recall_at_5": 0.0,
+    "answer": "A classificação indicativa, a taxa de locação e o custo de reposição dos filmes no Sakila estão armazenados nas seguintes colunas das tabelas `film`:\n\n- **Classificação indicativa**: `rating`\n- **Taxa de locação**: `rental_rate`\n- **Custo de reposição**: `replacement_cost`\n\nEssas informações podem ser obtidas diretamente da tabela `film` do banco de dados sakila.",
+    "latency_s": 12.91,
+    "tokens_per_s": 46.4,
+    "cited_count": 4,
+    "hallucinated_tokens": [
+      "film",
+      "rating",
+      "rental_rate",
+      "replacement_cost"
+    ],
+    "context_faithfulness": 0.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q04",
+    "category": "direta",
+    "question": "Qual tabela do Chinook registra o cargo, a data de contratação e a hierarquia de subordinação dos funcionários?",
+    "expected_objects": [
+      "chinook.Employee"
+    ],
+    "retrieved_top5": [
+      "chinook.Employee",
+      "chinook.Customer",
+      "sakila.sales_by_store",
+      "chinook.Genre",
+      "chinook.Playlist"
+    ],
+    "recall_at_5": 1.0,
+    "answer": "A tabela `chinook.Employee` registra o cargo, a data de contratação e a hierarquia de subordinação dos funcionários. As colunas relevantes são:\n\n- `Title`: Registra o cargo do funcionário.\n- `HireDate`: Registra a data de contratação do funcionário.\n- `ReportsTo`: Registra a subordinação hierárquica, indicando o `EmployeeId` do supervisor.",
+    "latency_s": 4.98,
+    "tokens_per_s": 47.8,
+    "cited_count": 5,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q11",
+    "category": "semantica_pt_en",
+    "question": "Onde fica controlado o estoque físico de exemplares de filmes disponíveis em cada filial?",
+    "expected_objects": [
+      "sakila.inventory",
+      "sakila.store"
+    ],
+    "retrieved_top5": [
+      "sakila.nicer_but_slower_film_list",
+      "sakila.film_list",
+      "sakila.film_category",
+      "sakila.city",
+      "sakila.category"
+    ],
+    "recall_at_5": 0.0,
+    "answer": "O estoque físico de exemplares de filmes disponíveis em cada filial é controlado pela tabela `inventory` do banco de dados `sakila`. Essa tabela contém informações sobre os filmes disponíveis em cada loja da locadora.",
+    "latency_s": 4.08,
+    "tokens_per_s": 43.7,
+    "cited_count": 1,
+    "hallucinated_tokens": [
+      "inventory"
+    ],
+    "context_faithfulness": 0.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 0.5
+  },
+  {
+    "id": "Q12",
+    "category": "semantica_pt_en",
+    "question": "Como a loja de música vincula cada comprador ao atendente de suporte responsável pela conta?",
+    "expected_objects": [
+      "chinook.Employee",
+      "chinook.Customer"
+    ],
+    "retrieved_top5": [
+      "chinook.Customer",
+      "chinook.Invoice",
+      "sakila.sales_by_store",
+      "chinook.MediaType",
+      "chinook.PlaylistTrack"
+    ],
+    "recall_at_5": 0.5,
+    "answer": "A loja de música vincula cada comprador ao atendente de suporte responsável pela conta através da coluna `SupportRepId` na tabela `Customer`. Esta coluna é uma chave estrangeira que aponta para a coluna `EmployeeId` na tabela `Employee`. Dessa forma, cada cliente (`Customer`) está associado a um atendente de suporte (`Employee`) específico, identificado pelo `SupportRepId`.",
+    "latency_s": 4.97,
+    "tokens_per_s": 46.1,
+    "cited_count": 4,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q13",
+    "category": "semantica_pt_en",
+    "question": "Em qual estrutura ficam registradas as datas de retirada e devolução dos títulos emprestados na locadora?",
+    "expected_objects": [
+      "sakila.rental"
+    ],
+    "retrieved_top5": [
+      "sakila.rental",
+      "sakila.payment",
+      "sakila.nicer_but_slower_film_list",
+      "sakila.sales_by_store",
+      "chinook.Invoice"
+    ],
+    "recall_at_5": 1.0,
+    "answer": "As datas de retirada e devolução dos títulos emprestados na locadora são registradas na tabela `rental` do banco de dados `sakila`. Especificamente, as colunas `rental_date` e `return_date` armazenam essas informações.",
+    "latency_s": 4.43,
+    "tokens_per_s": 49.0,
+    "cited_count": 3,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q14",
+    "category": "semantica_pt_en",
+    "question": "Onde encontro o compositor de uma canção e o estilo musical ao qual ela pertence?",
+    "expected_objects": [
+      "chinook.Track",
+      "chinook.Genre"
+    ],
+    "retrieved_top5": [
+      "chinook.Artist",
+      "chinook.Playlist",
+      "chinook.Track",
+      "chinook.MediaType",
+      "chinook.Genre"
+    ],
+    "recall_at_5": 1.0,
+    "answer": "Para encontrar o compositor de uma canção e o estilo musical ao qual ela pertence, você pode usar as seguintes tabelas e colunas:\n\n1. **Tabela**: `Track`\n   - **Coluna**: `Composer`\n     - Descrição: Nome do compositor da canção.\n\n2. **Tabela**: `Genre`\n   - **Coluna**: `Name`\n     - Descrição: Nome do estilo musical ao qual a canção pertence.\n\n3. **Tabela**: `Track`\n   - **Coluna**: `GenreId`\n     - Descrição: Chave estrangeira que aponta para a tabela `Genre`.\n\n**Consulta SQL**:\n```sql\nSELECT \n    `Track`.`Composer`,\n    `Genre`.`Name` AS GenreName\nFROM \n    `Track`\nJOIN \n    `Genre` ON `Track`.`GenreId` = `Genre`.`GenreId`;\n```\n\nEsta consulta junta as tabelas `Track` e `Genre` usando a chave estrangeira `GenreId` para obter o compositor da canção e o nome do estilo musical ao qual ela pertence.",
+    "latency_s": 12.78,
+    "tokens_per_s": 23.7,
+    "cited_count": 5,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q21",
+    "category": "multi_hop_join",
+    "question": "Quais tabelas preciso relacionar para calcular o faturamento total por categoria de filme na locadora?",
+    "expected_objects": [
+      "sakila.payment",
+      "sakila.rental",
+      "sakila.inventory",
+      "sakila.film_category",
+      "sakila.category"
+    ],
+    "retrieved_top5": [
+      "sakila.sales_by_film_category",
+      "sakila.nicer_but_slower_film_list",
+      "sakila.film_list",
+      "sakila.film_category",
+      "sakila.category"
+    ],
+    "recall_at_5": 0.4,
+    "answer": "Para calcular o faturamento total por categoria de filme na locadora, você precisa relacionar as seguintes tabelas:\n\n1. `payment` (tabela de pagamentos)\n2. `rental` (tabela de aluguéis)\n3. `inventory` (tabela de estoque)\n4. `film` (tabela de filmes)\n5. `film_category` (tabela de categorias de filmes)\n6. `category` (tabela de categorias)\n\nEssas tabelas estão relacionadas conforme descrito no contexto fornecido. A view `sales_by_film_category` já realiza essas relações e agrupa os resultados por categoria, calculando o faturamento total para cada uma.",
+    "latency_s": 5.66,
+    "tokens_per_s": 49.2,
+    "cited_count": 7,
+    "hallucinated_tokens": [
+      "payment",
+      "rental",
+      "inventory"
+    ],
+    "context_faithfulness": 0.5714,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q22",
+    "category": "multi_hop_join",
+    "question": "Qual o caminho completo de tabelas para listar todos os artistas presentes em uma playlist específica?",
+    "expected_objects": [
+      "chinook.Playlist",
+      "chinook.PlaylistTrack",
+      "chinook.Track",
+      "chinook.Album",
+      "chinook.Artist"
+    ],
+    "retrieved_top5": [
+      "chinook.Album",
+      "chinook.Playlist",
+      "sakila.film_list",
+      "chinook.Artist",
+      "chinook.PlaylistTrack"
+    ],
+    "recall_at_5": 0.8,
+    "answer": "Para listar todos os artistas presentes em uma playlist específica, precisamos seguir o caminho de tabelas a partir da `PlaylistTrack` até a `Album` e finalmente à `Artist`. O caminho completo de tabelas é o seguinte:\n\n1. `PlaylistTrack` (playlist_id, track_id)\n2. `Track` (track_id, album_id)\n3. `Album` (album_id, artist_id)\n4. `Artist` (artist_id, name)\n\nPortanto, o caminho completo de tabelas é: `PlaylistTrack -> Track -> Album -> Artist`.",
+    "latency_s": 5.29,
+    "tokens_per_s": 49.4,
+    "cited_count": 4,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q23",
+    "category": "multi_hop_join",
+    "question": "Quais tabelas conectam um cliente da locadora até o nome do país onde ele reside?",
+    "expected_objects": [
+      "sakila.customer",
+      "sakila.address",
+      "sakila.city",
+      "sakila.country"
+    ],
+    "retrieved_top5": [
+      "sakila.customer_list",
+      "sakila.sales_by_store",
+      "sakila.country",
+      "sakila.staff_list",
+      "sakila.city"
+    ],
+    "recall_at_5": 0.5,
+    "answer": "As tabelas que conectam um cliente da locadora até o nome do país onde ele reside são:\n\n1. `customer` (tabela base)\n2. `address` (tabela intermediária)\n3. `city` (tabela intermediária)\n4. `country` (tabela base)\n\nO caminho de JOIN é o seguinte:\n\n- `customer` (tabela base) é conectada a `address` (tabela intermediária) através da coluna `address_id`.\n- `address` (tabela intermediária) é conectada a `city` (tabela intermediária) através da coluna `city_id`.\n- `city` (tabela intermediária) é conectada a `country` (tabela base) através da coluna `country_id`.\n\nEssas tabelas e o caminho de JOIN fornecem a relação necessária para obter o nome do país onde um cliente reside.",
+    "latency_s": 6.83,
+    "tokens_per_s": 49.4,
+    "cited_count": 7,
+    "hallucinated_tokens": [
+      "customer",
+      "address",
+      "address_id"
+    ],
+    "context_faithfulness": 0.5714,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q24",
+    "category": "multi_hop_join",
+    "question": "Como relacionar os itens faturados na loja de música para descobrir os gêneros musicais mais vendidos?",
+    "expected_objects": [
+      "chinook.InvoiceLine",
+      "chinook.Track",
+      "chinook.Genre"
+    ],
+    "retrieved_top5": [
+      "chinook.Track",
+      "chinook.Genre",
+      "chinook.Invoice",
+      "chinook.Customer",
+      "chinook.Employee"
+    ],
+    "recall_at_5": 0.6667,
+    "answer": "Para relacionar os itens faturados na loja de música e descobrir os gêneros musicais mais vendidos, você pode seguir os seguintes passos:\n\n1. **Relacionar as tabelas `InvoiceLine`, `Track`, e `Genre`**:\n   - A tabela `InvoiceLine` contém os detalhes dos itens faturados.\n   - A tabela `Track` contém informações sobre cada faixa de música, incluindo o gênero.\n   - A tabela `Genre` contém os gêneros musicais.\n\n2. **Fazer JOINs entre as tabelas**:\n   - Primeiro, faça um JOIN entre `InvoiceLine` e `Track` usando a coluna `TrackId`.\n   - Em seguida, faça um JOIN entre `Track` e `Genre` usando a coluna `GenreId`.\n\n3. **Agrupar os resultados por gênero**:\n   - Agrupe os resultados pela coluna `GenreId` para contar quantas faixas de cada gênero foram vendidas.\n\n4. **Ordenar e limitar os resultados**:\n   - Ordene os resultados em ordem decrescente para obter os gêneros mais vendidos.\n   - Limite os resultados para obter apenas os gêneros mais vendidos.\n\nAqui está a consulta SQL que implementa esses passos:\n\n```sql\nSELECT \n    g.GenreId, \n    g.Name AS GenreName, \n    COUNT(il.InvoiceLineId) AS TotalTracksSold\nFROM \n    chinook.InvoiceLine il\nJOIN \n    chinook.Track t ON il.TrackId = t.TrackId\nJOIN \n    chinook.Genre g ON t.GenreId = g.GenreId\nGROUP BY \n    g.GenreId, g.Name\nORDER BY \n    TotalTracksSold DESC\nLIMIT 10;\n```\n\nEsta consulta retornará os 10 gêneros musicais mais vendidos na loja de música, com o número total de faixas vendidas de cada gênero.",
+    "latency_s": 12.07,
+    "tokens_per_s": 48.4,
+    "cited_count": 5,
+    "hallucinated_tokens": [
+      "invoiceline"
+    ],
+    "context_faithfulness": 0.8,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q31",
+    "category": "desambiguacao",
+    "question": "Onde ficam registrados os valores das faturas e dos itens de compras de músicas digitais?",
+    "expected_objects": [
+      "chinook.Invoice",
+      "chinook.InvoiceLine"
+    ],
+    "retrieved_top5": [
+      "chinook.Invoice",
+      "chinook.Customer",
+      "chinook.Track",
+      "chinook.Playlist",
+      "chinook.Genre"
+    ],
+    "recall_at_5": 0.5,
+    "answer": "Os valores das faturas e dos itens de compras de músicas digitais são registrados nas seguintes tabelas:\n\n1. **Faturas (Invoices)**:\n   - Tabela: `chinook.Invoice`\n   - Colunas relevantes: `InvoiceId`, `CustomerId`, `InvoiceDate`, `BillingAddress`, `BillingCity`, `BillingState`, `BillingCountry`, `BillingPostalCode`, `Total`\n\n2. **Itens de Compras (Invoice Lines)**:\n   - Tabela: `chinook.InvoiceLine`\n   - Colunas relevantes: `InvoiceLineId`, `InvoiceId`, `TrackId`, `Quantity`, `UnitPrice`\n\nEstas tabelas estão relacionadas através da chave estrangeira `InvoiceId` que aparece em ambas as tabelas.",
+    "latency_s": 6.41,
+    "tokens_per_s": 48.9,
+    "cited_count": 15,
+    "hallucinated_tokens": [
+      "chinook.invoiceline",
+      "invoicelineid",
+      "quantity"
+    ],
+    "context_faithfulness": 0.8,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q32",
+    "category": "desambiguacao",
+    "question": "Onde ficam registrados os pagamentos referentes a locações de filmes feitas por clientes?",
+    "expected_objects": [
+      "sakila.payment",
+      "sakila.rental"
+    ],
+    "retrieved_top5": [
+      "sakila.payment",
+      "sakila.sales_by_store",
+      "sakila.sales_by_film_category",
+      "sakila.customer_list",
+      "sakila.nicer_but_slower_film_list"
+    ],
+    "recall_at_5": 0.5,
+    "answer": "Os pagamentos referentes a locações de filmes feitas por clientes são registrados na tabela `payment` do banco de dados `sakila`.",
+    "latency_s": 3.65,
+    "tokens_per_s": 50.0,
+    "cited_count": 1,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 0.5
+  },
+  {
+    "id": "Q33",
+    "category": "desambiguacao",
+    "question": "Em qual tabela o cadastro de clientes já guarda endereço, cidade, país e empresa diretamente sem tabela auxiliar?",
+    "expected_objects": [
+      "chinook.Customer"
+    ],
+    "retrieved_top5": [
+      "sakila.sales_by_store",
+      "chinook.Customer",
+      "sakila.city",
+      "sakila.country",
+      "sakila.payment"
+    ],
+    "recall_at_5": 1.0,
+    "answer": "O cadastro de clientes no banco de dados sakila já guarda endereço, cidade, país e empresa diretamente na tabela `customer`.",
+    "latency_s": 3.52,
+    "tokens_per_s": 50.7,
+    "cited_count": 1,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 1.0
+  },
+  {
+    "id": "Q34",
+    "category": "desambiguacao",
+    "question": "Em qual banco o cadastro do cliente referencia uma tabela separada para armazenar rua, bairro e CEP?",
+    "expected_objects": [
+      "sakila.customer",
+      "sakila.address"
+    ],
+    "retrieved_top5": [
+      "sakila.customer_list",
+      "sakila.sales_by_store",
+      "sakila.payment",
+      "sakila.rental",
+      "sakila.store"
+    ],
+    "recall_at_5": 0.0,
+    "answer": "O cadastro do cliente no banco sakila referencia uma tabela separada para armazenar rua, bairro e CEP. Esta tabela é a `address`.",
+    "latency_s": 3.45,
+    "tokens_per_s": 49.1,
+    "cited_count": 1,
+    "hallucinated_tokens": [],
+    "context_faithfulness": 1.0,
+    "schema_faithfulness": 1.0,
+    "expected_coverage": 0.5
+  }
+]

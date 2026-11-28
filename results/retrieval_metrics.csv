@@ -1,0 +1,4 @@
+strategy,Recall_3,Recall_5,MRR_5,Latencia_Media_ms,Latencia_P95_ms
+BM25 (Esparso),0.1171,0.1942,0.1808,0.43,0.58
+FAISS (Embeddings),0.4088,0.5967,0.4658,32.92,37.44
+Híbrido + Reranker,0.5392,0.6612,0.6279,1727.73,2047.39
